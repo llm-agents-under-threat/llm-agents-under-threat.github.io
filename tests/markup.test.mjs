@@ -112,15 +112,14 @@ test('public source contains no proposal-stage language', () => {
   assert.doesNotMatch(`${layout}\n${renderedSources}`, /tentative|proposed workshop|under review|pending workshop confirmation|after workshop confirmation|subject to change/i);
 });
 
-test('schedule uses a simple semantic table with morning and afternoon groups', () => {
+test('schedule uses a simple semantic table', () => {
   assert.match(page, /<table[^>]*className="schedule-table"/);
   assert.match(page, /<thead className="sr-only">/);
   assert.match(page, /<th scope="col">Time<\/th>/);
   assert.match(page, /<th scope="col">Activity<\/th>/);
   assert.match(page, /<th scope="row"><time>/);
   assert.match(page, /<tbody>/);
-  assert.match(page, /Morning Session/);
-  assert.match(page, /Afternoon Session/);
+  assert.match(page, /schedule\.map/);
 });
 
 test('people use portrait-shaped cells with accessible initials fallbacks', () => {

@@ -95,19 +95,13 @@ export const importantDates = [
 ];
 
 export const schedule = [
-  { time: '09:00–09:45', title: 'Featured talk 1', type: 'Keynote / invited talk' },
-  { time: '09:45–10:30', title: 'Featured talk 2', type: 'Keynote / invited talk' },
-  { time: '10:30–11:00', title: 'Coffee break', type: 'Break' },
-  { time: '11:00–11:45', title: 'Featured talk 3', type: 'Keynote / invited talk' },
-  { time: '11:45–12:30', title: 'Featured talk 4', type: 'Keynote / invited talk' },
-  { time: '12:30–14:00', title: 'Lunch break', type: 'Break' },
-  { time: '14:00–14:45', title: 'Featured talk 5', type: 'Keynote / invited talk' },
-  { time: '14:45–15:30', title: 'Featured talk 6', type: 'Keynote / invited talk' },
-  { time: '15:30–16:00', title: 'Coffee break', type: 'Break' },
-  { time: '16:00–16:20', title: 'Oral paper presentation 1', type: 'Oral' },
-  { time: '16:20–16:40', title: 'Oral paper presentation 2', type: 'Oral' },
-  { time: '16:40–17:25', title: 'Poster session (up to 10 posters)', type: 'Shared poster space' },
-  { time: '17:25–17:30', title: 'Closing remarks', type: 'Closing' },
+  { time: '09:00–10:30', title: 'Session 1: Keynote Talks', type: '2 × 45 min, including Q&A and transition' },
+  { time: '10:30–11:00', title: 'Morning Break', type: 'Break' },
+  { time: '11:00–12:30', title: 'Session 2: Keynote Talks', type: '2 × 45 min, including Q&A and transition' },
+  { time: '12:30–14:00', title: 'Lunch Break', type: 'Break' },
+  { time: '14:00–15:30', title: 'Session 3: Keynote Talks', type: '2 × 45 min, including Q&A and transition' },
+  { time: '15:30–16:00', title: 'Afternoon Break', type: 'Break' },
+  { time: '16:00–17:30', title: 'Session 4: Oral Presentations & Poster Session', type: '2 oral papers · Up to 10 posters in the Shared Space' },
 ];
 
 const sortByLastName = (records) => records.toSorted((left, right) =>

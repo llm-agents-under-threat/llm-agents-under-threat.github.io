@@ -44,7 +44,7 @@ test('accepted workshop content has the exact public workshop contract', () => {
     { label: 'Author notification', value: 'December 15, 2026', note: 'No later than December 16' },
     { label: 'Workshop', value: 'February 23, 2027', note: 'Full day · In person · Montréal' },
   ]);
-  assert.equal(schedule.length, 13);
+  assert.equal(schedule.length, 7);
   assert.equal(speakers.length, 5);
   assert.deepEqual(
     speakers.map(({ name, affiliation, role }) => ({ name, affiliation, role })),
@@ -93,22 +93,20 @@ test('full-day schedule follows the AAAI workshop time requirements', () => {
   assert.deepEqual(
     schedule.map(({ time, title }) => [time, title]),
     [
-      ['09:00–09:45', 'Featured talk 1'],
-      ['09:45–10:30', 'Featured talk 2'],
-      ['10:30–11:00', 'Coffee break'],
-      ['11:00–11:45', 'Featured talk 3'],
-      ['11:45–12:30', 'Featured talk 4'],
-      ['12:30–14:00', 'Lunch break'],
-      ['14:00–14:45', 'Featured talk 5'],
-      ['14:45–15:30', 'Featured talk 6'],
-      ['15:30–16:00', 'Coffee break'],
-      ['16:00–16:20', 'Oral paper presentation 1'],
-      ['16:20–16:40', 'Oral paper presentation 2'],
-      ['16:40–17:25', 'Poster session (up to 10 posters)'],
-      ['17:25–17:30', 'Closing remarks'],
+      ['09:00–10:30', 'Session 1: Keynote Talks'],
+      ['10:30–11:00', 'Morning Break'],
+      ['11:00–12:30', 'Session 2: Keynote Talks'],
+      ['12:30–14:00', 'Lunch Break'],
+      ['14:00–15:30', 'Session 3: Keynote Talks'],
+      ['15:30–16:00', 'Afternoon Break'],
+      ['16:00–17:30', 'Session 4: Oral Presentations & Poster Session'],
     ],
   );
-  assert.equal(schedule.filter(({ type }) => type === 'Keynote / invited talk').length, 6);
+  assert.equal(schedule.filter(({ title }) => title.includes('Keynote Talks')).length, 3);
+  assert.ok(schedule.filter(({ title }) => title.includes('Keynote Talks')).every(({ type }) => type.startsWith('2 × 45 min')));
+  assert.match(schedule.at(-1)?.type ?? '', /2 oral papers/);
+  assert.match(schedule.at(-1)?.type ?? '', /10 posters/);
+  assert.match(schedule.at(-1)?.type ?? '', /Shared Space/);
 });
 
 test('event-specific records no longer carry proposal-stage flags', () => {
