@@ -25,7 +25,7 @@ test('accepted workshop content has the exact public workshop contract', () => {
   assert.equal(workshop.title, 'LLM Agents Under Threat in Cyberspace');
   assert.equal(workshop.status, 'AAAI-27 Workshop');
   assert.equal(workshop.location, 'Montréal, Canada');
-  assert.equal(workshop.date, 'February 22 or 23, 2027');
+  assert.equal(workshop.date, 'February 23, 2027');
   assert.equal(workshop.contact, 'llm-agents-under-threat@googlegroups.com');
   assert.match(submissionPolicy.review, /^Double-blind,/);
   assert.equal(researchQuestions.length, 3);
@@ -42,7 +42,7 @@ test('accepted workshop content has the exact public workshop contract', () => {
     { label: 'Borderline-paper third reviews and reviewer discussion', value: 'December 14, 2026', note: 'Internal review discussion · Anywhere on Earth' },
     { label: 'Program Chair decisions', value: 'December 15, 2026', note: 'Anywhere on Earth' },
     { label: 'Author notification', value: 'December 15, 2026', note: 'No later than December 16' },
-    { label: 'Workshop', value: 'February 22 or 23, 2027', note: 'In person · Montréal' },
+    { label: 'Workshop', value: 'February 23, 2027', note: 'Full day · In person · Montréal' },
   ]);
   assert.equal(schedule.length, 13);
   assert.equal(speakers.length, 5);
@@ -93,21 +93,22 @@ test('full-day schedule follows the AAAI workshop time requirements', () => {
   assert.deepEqual(
     schedule.map(({ time, title }) => [time, title]),
     [
-      ['09:00–09:15', 'Opening remarks'],
-      ['09:15–10:00', 'Keynote 1'],
-      ['10:00–10:30', 'Paper session 1'],
+      ['09:00–09:45', 'Featured talk 1'],
+      ['09:45–10:30', 'Featured talk 2'],
       ['10:30–11:00', 'Coffee break'],
-      ['11:00–11:30', 'Invited talk 1'],
-      ['11:30–12:30', 'Paper session 2'],
+      ['11:00–11:45', 'Featured talk 3'],
+      ['11:45–12:30', 'Featured talk 4'],
       ['12:30–14:00', 'Lunch break'],
-      ['14:00–14:45', 'Keynote 2'],
-      ['14:45–15:30', 'Paper session 3'],
-      ['15:30–16:00', 'Coffee break & poster session'],
-      ['16:00–16:30', 'Invited talk 2'],
-      ['16:30–17:10', 'Panel discussion'],
-      ['17:10–17:15', 'Closing remarks & award'],
+      ['14:00–14:45', 'Featured talk 5'],
+      ['14:45–15:30', 'Featured talk 6'],
+      ['15:30–16:00', 'Coffee break'],
+      ['16:00–16:20', 'Oral paper presentation 1'],
+      ['16:20–16:40', 'Oral paper presentation 2'],
+      ['16:40–17:25', 'Poster session (up to 10 posters)'],
+      ['17:25–17:30', 'Closing remarks'],
     ],
   );
+  assert.equal(schedule.filter(({ type }) => type === 'Keynote / invited talk').length, 6);
 });
 
 test('event-specific records no longer carry proposal-stage flags', () => {

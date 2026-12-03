@@ -333,6 +333,10 @@ section[id] { scroll-margin-top: calc(var(--nav-height) + 24px); }
   .content-section h2 { font-size: 1.4rem; }
   .date-list li { display: block; }
   .date-list small { display: block; }
+  .schedule-table { min-width: 0; table-layout: fixed; font-size: .92rem; }
+  .schedule-table th[scope='row'] { width: 118px; padding: .7rem .45rem; }
+  .schedule-table td { padding: .7rem .45rem; overflow-wrap: anywhere; }
+  .schedule-table td small { display: block; margin-top: .15rem; }
   .people-grid, .people-grid-secondary { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.75rem 1rem; }
   .person-portrait { width: min(100%, 138px); }
   .contact-section { padding-inline: 0; }

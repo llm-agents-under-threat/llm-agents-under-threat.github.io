@@ -20,7 +20,7 @@ test('document shell publishes accurate metadata and an accessible entry path', 
 test('first viewport states accepted workshop status, date, place, deadline, and editorial hero asset', () => {
   assert.match(renderedSources, /AAAI-27 Workshop/);
   assert.match(page, /accepted for AAAI-27/);
-  assert.match(renderedSources, /February 22 or 23, 2027/);
+  assert.match(renderedSources, /February 23, 2027/);
   assert.match(renderedSources, /Montréal, Canada/);
   assert.match(renderedSources, /November 27, 2026/);
   assert.match(page, /\/agent-threat-surface\.png/);
@@ -162,6 +162,7 @@ test('mobile rules protect tables, email, and people from horizontal overflow', 
   assert.match(styles, /overflow-wrap:\s*anywhere/);
   assert.match(styles, /\.schedule-table-wrapper\s*{[^}]*overflow-x:\s*auto/);
   assert.match(styles, /@media\s*\(max-width:\s*640px\)/);
+  assert.match(styles, /@media\s*\(max-width:\s*760px\)[\s\S]*?\.schedule-table\s*{[^}]*min-width:\s*0;[^}]*table-layout:\s*fixed/s);
   assert.match(styles, /\.people-grid\s*{[^}]*grid-template-columns:/);
 });
 
