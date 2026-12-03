@@ -44,7 +44,7 @@ test('accepted workshop content has the exact public workshop contract', () => {
     { label: 'Author notification', value: 'December 15, 2026', note: 'No later than December 16' },
     { label: 'Workshop', value: 'February 23, 2027', note: 'Full day · In person · Montréal' },
   ]);
-  assert.equal(schedule.length, 7);
+  assert.equal(schedule.length, 6);
   assert.equal(speakers.length, 5);
   assert.deepEqual(
     speakers.map(({ name, affiliation, role }) => ({ name, affiliation, role })),
@@ -98,13 +98,11 @@ test('full-day schedule follows the AAAI workshop time requirements', () => {
       ['11:00–12:30', 'Session 2: Keynote Talks'],
       ['12:30–14:00', 'Lunch Break'],
       ['14:00–15:30', 'Session 3: Keynote Talks'],
-      ['15:30–16:00', 'Afternoon Break'],
-      ['16:00–17:30', 'Session 4: Oral Presentations & Poster Session'],
+      ['15:30–17:00', 'Poster Session'],
     ],
   );
   assert.equal(schedule.filter(({ title }) => title.includes('Keynote Talks')).length, 3);
   assert.ok(schedule.filter(({ title }) => title.includes('Keynote Talks')).every(({ type }) => type.startsWith('2 × 45 min')));
-  assert.match(schedule.at(-1)?.type ?? '', /2 oral papers/);
   assert.match(schedule.at(-1)?.type ?? '', /10 posters/);
   assert.match(schedule.at(-1)?.type ?? '', /Shared Space/);
 });

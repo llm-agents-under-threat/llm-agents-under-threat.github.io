@@ -45,7 +45,8 @@ test('GitHub Pages generator emits a complete standalone workshop site', async (
   assert.match(html, /class="topic-list-simple"/);
   assert.match(html, /February 23, 2027/);
   assert.match(html, /Program draft for February 23, 2027/);
-  assert.match(html, /Session 4: Oral Presentations &amp; Poster Session/);
+  assert.match(html, /15:30–17:00/);
+  assert.match(html, /Poster Session/);
   assert.match(html, /Up to 10 posters in the Shared Space/);
   assert.match(html, /November 27, 2026/);
   assert.match(html, /Anywhere on Earth/);

@@ -100,8 +100,7 @@ export const schedule = [
   { time: '11:00–12:30', title: 'Session 2: Keynote Talks', type: '2 × 45 min, including Q&A and transition' },
   { time: '12:30–14:00', title: 'Lunch Break', type: 'Break' },
   { time: '14:00–15:30', title: 'Session 3: Keynote Talks', type: '2 × 45 min, including Q&A and transition' },
-  { time: '15:30–16:00', title: 'Afternoon Break', type: 'Break' },
-  { time: '16:00–17:30', title: 'Session 4: Oral Presentations & Poster Session', type: '2 oral papers · Up to 10 posters in the Shared Space' },
+  { time: '15:30–17:00', title: 'Poster Session', type: 'Up to 10 posters in the Shared Space' },
 ];
 
 const sortByLastName = (records) => records.toSorted((left, right) =>
