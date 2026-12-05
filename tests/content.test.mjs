@@ -44,7 +44,7 @@ test('accepted workshop content has the exact public workshop contract', () => {
     { label: 'Author notification', value: 'December 15, 2026', note: 'No later than December 16' },
     { label: 'Workshop', value: 'February 23, 2027', note: 'Full day · In person · Montréal' },
   ]);
-  assert.equal(schedule.length, 6);
+  assert.equal(schedule.length, 7);
   assert.equal(speakers.length, 5);
   assert.deepEqual(
     speakers.map(({ name, affiliation, role }) => ({ name, affiliation, role })),
@@ -93,16 +93,19 @@ test('full-day schedule follows the AAAI workshop time requirements', () => {
   assert.deepEqual(
     schedule.map(({ time, title }) => [time, title]),
     [
-      ['09:00–10:30', 'Session 1: Keynote Talks'],
+      ['09:00–10:30', 'Session 1: Featured Talks'],
       ['10:30–11:00', 'Morning Break'],
-      ['11:00–12:30', 'Session 2: Keynote Talks'],
+      ['11:00–12:30', 'Session 2: Featured Talks'],
       ['12:30–14:00', 'Lunch Break'],
-      ['14:00–15:30', 'Session 3: Keynote Talks'],
+      ['14:00–14:45', 'Featured Talk 5'],
+      ['14:45–15:30', 'Interactive Panel: Hot Topics in LLM Agent Security'],
       ['15:30–17:00', 'Poster Session'],
     ],
   );
-  assert.equal(schedule.filter(({ title }) => title.includes('Keynote Talks')).length, 3);
-  assert.ok(schedule.filter(({ title }) => title.includes('Keynote Talks')).every(({ type }) => type.startsWith('2 × 45 min')));
+  assert.equal(schedule.filter(({ title }) => title.includes('Featured Talks')).length, 2);
+  assert.ok(schedule.filter(({ title }) => title.includes('Featured Talks')).every(({ type }) => type.startsWith('2 × 45 min')));
+  assert.equal(schedule.find(({ title }) => title === 'Featured Talk 5')?.type, '45 min, including Q&A and transition');
+  assert.match(schedule.find(({ title }) => title.includes('Interactive Panel'))?.type ?? '', /selected attending authors/);
   assert.match(schedule.at(-1)?.type ?? '', /10 posters/);
   assert.match(schedule.at(-1)?.type ?? '', /Shared Space/);
 });

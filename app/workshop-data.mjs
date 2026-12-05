@@ -95,11 +95,12 @@ export const importantDates = [
 ];
 
 export const schedule = [
-  { time: '09:00–10:30', title: 'Session 1: Keynote Talks', type: '2 × 45 min, including Q&A and transition' },
+  { time: '09:00–10:30', title: 'Session 1: Featured Talks', type: '2 × 45 min, including Q&A and transition' },
   { time: '10:30–11:00', title: 'Morning Break', type: 'Break' },
-  { time: '11:00–12:30', title: 'Session 2: Keynote Talks', type: '2 × 45 min, including Q&A and transition' },
+  { time: '11:00–12:30', title: 'Session 2: Featured Talks', type: '2 × 45 min, including Q&A and transition' },
   { time: '12:30–14:00', title: 'Lunch Break', type: 'Break' },
-  { time: '14:00–15:30', title: 'Session 3: Keynote Talks', type: '2 × 45 min, including Q&A and transition' },
+  { time: '14:00–14:45', title: 'Featured Talk 5', type: '45 min, including Q&A and transition' },
+  { time: '14:45–15:30', title: 'Interactive Panel: Hot Topics in LLM Agent Security', type: 'Invited speakers and selected attending authors, based on expertise' },
   { time: '15:30–17:00', title: 'Poster Session', type: 'Up to 10 posters in the Shared Space' },
 ];
 
