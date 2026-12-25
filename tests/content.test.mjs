@@ -44,11 +44,12 @@ test('accepted workshop content has the exact public workshop contract', () => {
     { label: 'Author notification', value: 'December 15, 2026', note: 'No later than December 16' },
     { label: 'Workshop', value: 'February 23, 2027', note: 'Full day · In person · Montréal' },
   ]);
-  assert.equal(schedule.length, 7);
-  assert.equal(speakers.length, 5);
+  assert.equal(schedule.length, 9);
+  assert.equal(speakers.length, 6);
   assert.deepEqual(
     speakers.map(({ name, affiliation, role }) => ({ name, affiliation, role })),
     [
+      { name: 'Yousra Aafer', affiliation: 'University of Waterloo', role: 'Invited Speaker' },
       { name: 'David Lie', affiliation: 'University of Toronto', role: 'Invited Speaker' },
       { name: 'Yiwei Lu', affiliation: 'University of Ottawa', role: 'Invited Speaker' },
       { name: 'Sirisha Rambhatla', affiliation: 'University of Waterloo', role: 'Invited Speaker' },
@@ -56,7 +57,7 @@ test('accepted workshop content has the exact public workshop contract', () => {
       { name: 'Yue Zhao', affiliation: 'University of Southern California', role: 'Invited Speaker' },
     ],
   );
-  assert.deepEqual(speakers.map(({ lastName }) => lastName), ['Lie', 'Lu', 'Rambhatla', 'Rish', 'Zhao']);
+  assert.deepEqual(speakers.map(({ lastName }) => lastName), ['Aafer', 'Lie', 'Lu', 'Rambhatla', 'Rish', 'Zhao']);
   assert.equal(lastNameListingNote, 'Listed alphabetically by last name.');
   assert.ok(speakers.every((speaker) => speaker.url?.startsWith('https://')));
   assert.ok(speakers.every((speaker) => speaker.imageAvailable && speaker.image));
@@ -93,19 +94,23 @@ test('full-day schedule follows the AAAI workshop time requirements', () => {
   assert.deepEqual(
     schedule.map(({ time, title }) => [time, title]),
     [
-      ['09:00–10:30', 'Session 1: Featured Talks'],
+      ['09:00–09:45', 'Invited Talk: Sirisha Rambhatla'],
+      ['09:45–10:30', 'Invited Talk'],
       ['10:30–11:00', 'Morning Break'],
-      ['11:00–12:30', 'Session 2: Featured Talks'],
+      ['11:00–11:45', 'Invited Talk: David Lie'],
+      ['11:45–12:30', 'Invited Talk'],
       ['12:30–14:00', 'Lunch Break'],
-      ['14:00–14:45', 'Featured Talk 5'],
-      ['14:45–15:30', 'Interactive Panel: Hot Topics in LLM Agent Security'],
+      ['14:00–14:45', 'Invited Talk'],
+      ['14:45–15:30', 'Invited Talk: Yousra Aafer'],
       ['15:30–17:00', 'Poster Session'],
     ],
   );
-  assert.equal(schedule.filter(({ title }) => title.includes('Featured Talks')).length, 2);
-  assert.ok(schedule.filter(({ title }) => title.includes('Featured Talks')).every(({ type }) => type.startsWith('2 × 45 min')));
-  assert.equal(schedule.find(({ title }) => title === 'Featured Talk 5')?.type, '45 min, including Q&A and transition');
-  assert.match(schedule.find(({ title }) => title.includes('Interactive Panel'))?.type ?? '', /selected attending authors/);
+  assert.deepEqual(
+    schedule.filter(({ title }) => title.includes(':')).map(({ title }) => title),
+    ['Invited Talk: Sirisha Rambhatla', 'Invited Talk: David Lie', 'Invited Talk: Yousra Aafer'],
+  );
+  assert.equal(schedule.filter(({ type }) => type === 'Speaker assignment to be announced').length, 3);
+  assert.ok(schedule.filter(({ title }) => title.includes(':')).every(({ type }) => type.startsWith('45 min')));
   assert.match(schedule.at(-1)?.type ?? '', /10 posters/);
   assert.match(schedule.at(-1)?.type ?? '', /Shared Space/);
 });

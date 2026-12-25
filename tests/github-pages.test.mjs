@@ -45,9 +45,12 @@ test('GitHub Pages generator emits a complete standalone workshop site', async (
   assert.match(html, /class="topic-list-simple"/);
   assert.match(html, /February 23, 2027/);
   assert.match(html, /Program draft for February 23, 2027/);
-  assert.match(html, /panel participants will be announced after coordination/);
-  assert.match(html, /Interactive Panel: Hot Topics in LLM Agent Security/);
-  assert.match(html, /selected attending authors/);
+  assert.match(html, /Confirmed speaker times are listed below; remaining talk assignments will be added after coordination/);
+  assert.match(html, /Invited Talk: Sirisha Rambhatla/);
+  assert.match(html, /Invited Talk: David Lie/);
+  assert.match(html, /Invited Talk: Yousra Aafer/);
+  assert.equal((html.match(/Speaker assignment to be announced/g) ?? []).length, 3);
+  assert.doesNotMatch(html, /Interactive Panel/);
   assert.doesNotMatch(html, /Oral paper presentation|Oral Presentations/);
   assert.match(html, /15:30–17:00/);
   assert.match(html, /Poster Session/);
@@ -72,6 +75,7 @@ test('GitHub Pages generator emits a complete standalone workshop site', async (
   assert.match(html, /people-grid people-grid-speakers/);
   assert.equal((html.match(/Listed alphabetically by last name\./g) ?? []).length, 3);
   for (const [name, url] of [
+    ['Yousra Aafer', 'https://uwaterloo.ca/math-innovation/contacts/yousra-aafer'],
     ['Yiwei Lu', 'https://www.uottawa.ca/faculty-engineering/school-engineering-design-teaching-innovation/directory/yiwei-lu'],
     ['Sirisha Rambhatla', 'https://sirisharambhatla.com'],
     ['Irina Rish', 'https://www.irina-rish.com'],
@@ -83,6 +87,7 @@ test('GitHub Pages generator emits a complete standalone workshop site', async (
   assert.doesNotMatch(html, /Wenyuan Xu|Bo Li|Nicolas Papernot|Niloofar Mireshghallah/);
   assert.match(html, /src="\.\/agent-threat-surface\.png"/);
   assert.doesNotMatch(html, /hero-montreal\.jpg|Arild Vågen|CC BY-SA 4\.0/);
+  assert.match(html, /src="\.\/people\/yousra-aafer\.jpg" alt="Portrait of Yousra Aafer"/);
   assert.match(html, /src="\.\/people\/yiwei-lu\.jpg" alt="Portrait of Yiwei Lu"/);
   assert.match(html, /src="\.\/people\/sirisha-rambhatla\.jpg" alt="Portrait of Sirisha Rambhatla"/);
   assert.match(html, /src="\.\/people\/irina-rish\.jpg" alt="Portrait of Irina Rish"/);
@@ -102,7 +107,7 @@ test('GitHub Pages generator emits a complete standalone workshop site', async (
   assert.match(html, /src="\.\/people\/florian-tramer\.jpg" alt="Portrait of Florian Tramèr"/);
   assert.match(html, /src="\.\/people\/junhao-dong\.jpg" alt="Portrait of Junhao Dong"/);
   assert.ok(html.indexOf('id="advisers"') < html.indexOf('id="student-organizers"'));
-  assert.doesNotMatch(html, /Portrait placeholder for (?:Yiwei Lu|Sirisha Rambhatla|Irina Rish|David Lie|Yue Zhao|Aditi Raghunathan|Xinyue Shen|Wenbo Pan)/);
+  assert.doesNotMatch(html, /Portrait placeholder for (?:Yousra Aafer|Yiwei Lu|Sirisha Rambhatla|Irina Rish|David Lie|Yue Zhao|Aditi Raghunathan|Xinyue Shen|Wenbo Pan)/);
   assert.match(html, /href="\.\/favicon\.svg"/);
   assert.match(html, /href="\.\/styles\.css\?v=[a-f0-9]{8}"/);
   assert.doesNotMatch(html, /\/_next\/|chatgpt\.site/);
@@ -112,6 +117,7 @@ test('GitHub Pages generator emits a complete standalone workshop site', async (
   assert.match(menuScript, /aria-expanded/);
 
   assert.ok((await stat(join(outputDirectory, 'agent-threat-surface.png'))).size > 100_000);
+  assert.ok((await stat(join(outputDirectory, 'people', 'yousra-aafer.jpg'))).size > 10_000);
   assert.ok((await stat(join(outputDirectory, 'people', 'yiwei-lu.jpg'))).size > 10_000);
   assert.ok((await stat(join(outputDirectory, 'people', 'sirisha-rambhatla.jpg'))).size > 10_000);
   assert.ok((await stat(join(outputDirectory, 'people', 'irina-rish.jpg'))).size > 10_000);

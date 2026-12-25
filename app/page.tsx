@@ -156,7 +156,7 @@ export default function Home() {
 
           <section className="content-section" id="schedule" aria-labelledby="schedule-title">
             <h2 id="schedule-title">Program Schedule</h2>
-            <p className="section-note">Program draft for February 23, 2027. All times are Montréal local time. Speaker assignments and panel participants will be announced after coordination.</p>
+            <p className="section-note">Program draft for February 23, 2027. All times are Montréal local time. Confirmed speaker times are listed below; remaining talk assignments will be added after coordination.</p>
             <div className="schedule-table-wrapper"><table className="schedule-table"><thead className="sr-only"><tr><th scope="col">Time</th><th scope="col">Activity</th></tr></thead><tbody>
               {schedule.map((item) => <tr key={item.time}><th scope="row"><time>{item.time}</time></th><td>{item.title} <small>({item.type})</small></td></tr>)}
             </tbody></table></div>

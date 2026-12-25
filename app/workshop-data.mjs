@@ -95,12 +95,14 @@ export const importantDates = [
 ];
 
 export const schedule = [
-  { time: '09:00–10:30', title: 'Session 1: Featured Talks', type: '2 × 45 min, including Q&A and transition' },
+  { time: '09:00–09:45', title: 'Invited Talk: Sirisha Rambhatla', type: '45 min, including Q&A and transition' },
+  { time: '09:45–10:30', title: 'Invited Talk', type: 'Speaker assignment to be announced' },
   { time: '10:30–11:00', title: 'Morning Break', type: 'Break' },
-  { time: '11:00–12:30', title: 'Session 2: Featured Talks', type: '2 × 45 min, including Q&A and transition' },
+  { time: '11:00–11:45', title: 'Invited Talk: David Lie', type: '45 min, including Q&A and transition' },
+  { time: '11:45–12:30', title: 'Invited Talk', type: 'Speaker assignment to be announced' },
   { time: '12:30–14:00', title: 'Lunch Break', type: 'Break' },
-  { time: '14:00–14:45', title: 'Featured Talk 5', type: '45 min, including Q&A and transition' },
-  { time: '14:45–15:30', title: 'Interactive Panel: Hot Topics in LLM Agent Security', type: 'Invited speakers and selected attending authors, based on expertise' },
+  { time: '14:00–14:45', title: 'Invited Talk', type: 'Speaker assignment to be announced' },
+  { time: '14:45–15:30', title: 'Invited Talk: Yousra Aafer', type: '45 min, including Q&A and transition' },
   { time: '15:30–17:00', title: 'Poster Session', type: 'Up to 10 posters in the Shared Space' },
 ];
 
@@ -109,6 +111,15 @@ const sortByLastName = (records) => records.toSorted((left, right) =>
 );
 
 const speakerRecords = [
+  {
+    name: 'Yousra Aafer',
+    lastName: 'Aafer',
+    affiliation: 'University of Waterloo',
+    role: 'Invited Speaker',
+    url: 'https://uwaterloo.ca/math-innovation/contacts/yousra-aafer',
+    image: '/people/yousra-aafer.jpg',
+    imageAvailable: true,
+  },
   {
     name: 'David Lie',
     lastName: 'Lie',
